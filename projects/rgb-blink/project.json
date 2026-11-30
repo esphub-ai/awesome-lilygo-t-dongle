@@ -1,0 +1,13 @@
+{
+  "id": "96805085-b2b5-4d98-b98e-234a170d1751",
+  "name": "T-Dongle-S3 RGB Blink",
+  "description": "Blink the onboard APA102 on data GPIO40 and clock GPIO39.",
+  "boards": [
+    "lilygo/t-dongle-s3"
+  ],
+  "upstream": "https://github.com/Xinyuan-LilyGO/T-Dongle-S3/blob/03d51691e70271aeb988d0d1d930650595176736/examples/led/led.ino",
+  "tags": [
+    "example"
+  ],
+  "author_id": "lilygo"
+}
