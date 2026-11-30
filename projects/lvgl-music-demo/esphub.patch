@@ -1,0 +1,12 @@
+diff --git a/main/main.cpp b/main/main.cpp
+--- a/main/main.cpp
++++ b/main/main.cpp
+@@ -125,7 +125,7 @@ extern "C" {
+     void example_lvgl_demo_ui(lv_disp_t *disp);
+ }
+
+-extern "C" void app_main(void)
++extern "C" void lilygo_display_main(void)
+ {
+
+     ESP_LOGI(TAG, "------ Initialize I2C.");
