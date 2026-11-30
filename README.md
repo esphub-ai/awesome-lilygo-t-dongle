@@ -8,11 +8,12 @@ EspHub projects and firmware examples for LILYGO T-Dongle series.
 |---|---|---|---|---|
 | `lilygo/t-dongle-s3` | LILYGO T-Dongle-S3 | `esp32s3` | 16 MB (Quad) | None |
 
-## Projects
+## Projects (0)
+
+No native ESP-IDF projects yet. Arduino and UiFlow example ports are not carried in this repository; projects added here are native ESP-IDF apps that pull upstream code through FetchContent with minimal patches.
 
 | Slug | Name | Boards | EspHub Project ID |
 |---|---|---|---|
-| `rgb-blink` | T-Dongle-S3 RGB Blink | `lilygo/t-dongle-s3` | `96805085-b2b5-4d98-b98e-234a170d1751` |
 
 ## Local Validation & Build
 
