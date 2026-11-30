@@ -8,12 +8,11 @@ EspHub projects and firmware examples for LILYGO T-Dongle series.
 |---|---|---|---|---|
 | `lilygo/t-dongle-s3` | LILYGO T-Dongle-S3 | `esp32s3` | 16 MB (Quad) | None |
 
-## Projects (0)
-
-No native ESP-IDF projects yet. Arduino and UiFlow example ports are not carried in this repository; projects added here are native ESP-IDF apps that pull upstream code through FetchContent with minimal patches.
+## Projects (1)
 
 | Slug | Name | Boards | EspHub Project ID |
 |---|---|---|---|
+| [lvgl-music-demo](projects/lvgl-music-demo) | T-Dongle S3 LVGL Music Demo | `lilygo/t-dongle-s3` | `780ca7d3-bf7c-44a6-9a17-88baa22313b5` |
 
 ## Local Validation & Build
 

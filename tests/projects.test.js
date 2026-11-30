@@ -50,8 +50,7 @@ function makeFakeWebp(payload = "demo") {
 test("repository passes full manifest and entrypoint validation", async () => {
   const { sdk, projects } = await validateRepo();
   assert.match(sdk.tag, /^v\d+\.\d+\.\d+/);
-  // No native ESP-IDF projects yet; Arduino ports are intentionally not carried.
-  const expectedSlugs = [];
+  const expectedSlugs = ["lvgl-music-demo"];
   assert.deepEqual(
     projects.map((p) => p.slug),
     expectedSlugs,
@@ -112,7 +111,7 @@ test("detectImageContentType checks magic headers and extensions", () => {
 });
 
 test("planBuilds handles initial push, code edits, metadata-only edits, shared inputs, board filter, and tags", async () => {
-  // Planner fixture: the repository itself has no projects yet.
+  // Exercise the planner with a separate single-project fixture.
   const all = [
     { slug: "rgb-blink", boards: ["lilygo/t-dongle-s3"] },
   ];
