@@ -1,7 +1,7 @@
 {
   "id": "780ca7d3-bf7c-44a6-9a17-88baa22313b5",
   "name": "T-Dongle S3 LVGL Music Demo",
-  "description": "LILYGO’s official native ESP-IDF display demo for the T-Dongle S3, running the LVGL 8.3.11 music player UI. The demo illustrates LVGL rendering and animations with built-in artwork.",
+  "description": "EspHub port of Xinyuan-LilyGO/LilyGo-Display-IDF (commit b1a1cc54) for LILYGO T-Dongle-S3. LILYGO’s official native ESP-IDF display demo for the T-Dongle S3, running the LVGL 8.3.11 music player UI. The demo illustrates LVGL rendering and animations with built-in artwork.",
   "boards": [
     "lilygo/t-dongle-s3"
   ],
