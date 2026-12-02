@@ -12,7 +12,7 @@ EspHub projects and firmware examples for LILYGO T-Dongle series.
 
 | Slug | Name | Boards | EspHub Project ID |
 |---|---|---|---|
-| [lvgl-music-demo](projects/lvgl-music-demo) | T-Dongle S3 LVGL Music Demo | `lilygo/t-dongle-s3` | `780ca7d3-bf7c-44a6-9a17-88baa22313b5` |
+| [lvgl-music-demo](projects/lvgl-music-demo) | T-Dongle S3 LVGL Music Demo | `lilygo/t-dongle-s3` | `eb8458a4-2743-40bd-a471-88ccc37ee3db` |
 
 ## Local Validation & Build
 
