@@ -1,0 +1,11 @@
+# Target, flash size and PSRAM come from EspHub.
+# Console on the native USB port (USB CDC), like the EspHub Bootloader's esp32s2-4mb variant.
+CONFIG_ESP_CONSOLE_USB_CDC=y
+# Arduino-ESP32 ticks at 1 kHz.
+CONFIG_FREERTOS_HZ=1000
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+# configTime() names two NTP servers (Arduino-ESP32 builds lwIP with three).
+CONFIG_LWIP_SNTP_MAX_SERVERS=3
+# Keep the 320 KiB of internal RAM for drivers: TLS, Wi-Fi and lwIP buffers go to the 8 MB PSRAM.
+CONFIG_MBEDTLS_EXTERNAL_MEM_ALLOC=y
+CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP=y

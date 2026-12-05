@@ -10,12 +10,13 @@ EspHub projects and firmware examples for LILYGO T-Dongle series.
 | `lilygo/t-dongle-s2` | LILYGO T-Dongle-S2 | `esp32s2` | 4 MB (Quad) | 8 MB (Quad) |
 | `lilygo/t-dongle-s3` | LILYGO T-Dongle-S3 | `esp32s3` | 16 MB (Quad) | None |
 
-## Projects (3)
+## Projects (4)
 
 | Slug | Name | Boards | EspHub Project ID |
 |---|---|---|---|
 | [t-dongle-c5-factory-demo](projects/t-dongle-c5-factory-demo) | T-Dongle C5 Factory Demo | `lilygo/t-dongle-c5` | `1b2c4cf2-7d37-4eff-b1d3-e4253dd649be` |
 | [t-dongle-led-web](projects/t-dongle-led-web) | T-Dongle LED Web | `lilygo/t-dongle-c5`, `lilygo/t-dongle-s2`, `lilygo/t-dongle-s3` | `92632032-c879-4dd9-a299-27ef8fd53b72` |
+| [t-dongle-s2-factory-demo](projects/t-dongle-s2-factory-demo) | T-Dongle S2 Factory Demo | `lilygo/t-dongle-s2` | `868d8160-cd56-4f6e-9460-eaed9d9a4238` |
 | [t-dongle-s3-factory-demo](projects/t-dongle-s3-factory-demo) | T-Dongle S3 Factory Demo | `lilygo/t-dongle-s3` | `936eeb52-9ed6-4690-ba7f-4e1ceff8c269` |
 
 ## Local Validation & Build

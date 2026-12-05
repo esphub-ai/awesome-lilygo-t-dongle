@@ -53,6 +53,7 @@ test("repository passes full manifest and entrypoint validation", async () => {
   const expectedSlugs = [
     "t-dongle-c5-factory-demo",
     "t-dongle-led-web",
+    "t-dongle-s2-factory-demo",
     "t-dongle-s3-factory-demo",
   ];
   assert.deepEqual(

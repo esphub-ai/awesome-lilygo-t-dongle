@@ -1,0 +1,10 @@
+menu "T-Dongle-S2 Factory Demo"
+
+config T_DONGLE_S2_FACTORY_WIFI_OFF_AFTER_SYNC
+    bool "Turn Wi-Fi off after the clock is synchronized (upstream behaviour)"
+    default n
+    help
+        LILYGO's sketch turns the radio off once NTP has set the clock. EspHub then cannot reach
+        the device until it restarts, so the port keeps Wi-Fi on unless this option is enabled.
+
+endmenu

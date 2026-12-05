@@ -1,0 +1,44 @@
+diff --git a/example/factory/factory.ino b/example/factory/factory.ino
+--- a/example/factory/factory.ino
++++ b/example/factory/factory.ino
+@@ -11,9 +11,6 @@ TFT_eSPI tft = TFT_eSPI(); // Invoke library, pins defined in User_Setup.h
+ SPIClass hspi(HSPI);
+ int x, y = 0;
+ 
+-const char *ssid = "Your-ssid";
+-const char *password = "Your-password";
+-
+ const char *ntpServer1 = "ntp1.aliyun.com";
+ const char *ntpServer2 = "pool.ntp.org";
+ const long gmtOffset_sec = 60 * 60 * 8;
+@@ -119,8 +116,7 @@ void wifi_test()
+   tft.setTextColor(TFT_GREEN, TFT_BLACK);
+   tft.setCursor(x, y);
+   tft.println("Initializes the WIFI");
+-  WiFi.mode(WIFI_STA);
+-  WiFi.disconnect();
++  // EspHub manages the station (eh_manage_wifi()), and scanning does not need a disconnect.
+   delay(100);
+   tft.println("scan start");
+   int n = WiFi.scanNetworks();
+@@ -168,8 +164,7 @@ void wifi_test()
+   tft.setTextColor(TFT_GREEN, TFT_BLACK);
+   tft.setCursor(x, y);
+   tft.print("Connecting to ");
+-  tft.println(ssid);
+-  WiFi.begin(ssid, password);
++  tft.println(WiFi.SSID()); // EspHub joins its saved networks
+   while (WiFi.status() != WL_CONNECTED)
+   {
+     delay(500);
+@@ -189,8 +184,10 @@ void wifi_test()
+     // tft.println("Failed to obtain time , try again");
+     tft.print(".");
+   }
++#if CONFIG_T_DONGLE_S2_FACTORY_WIFI_OFF_AFTER_SYNC
+   WiFi.disconnect(true);
+   WiFi.mode(WIFI_OFF);
++#endif
+ }
+ 
+ void setup(void)
