@@ -66,6 +66,13 @@ uint8_t led_apa102_level(uint8_t brightness);
 // Start frame and one LED frame. A single LED needs no end frame.
 size_t led_apa102_frame(uint8_t out[LED_APA102_FRAME_BYTES], led_rgb_t color, uint8_t level);
 
+// 8-bit PWM duty for a single-color LED (T-Dongle-S2): the strongest channel of
+// color at an APA102-style level 0..31.
+uint8_t led_mono_duty(led_rgb_t color, uint8_t level);
+// The color a virtual light on the screen shows at a brightness percentage. The
+// square-root curve keeps low brightness visible on an LCD.
+led_rgb_t led_virtual_color(led_rgb_t color, uint8_t brightness);
+
 // BOOT button: debounced, a short press is a click, holding it is a long press.
 typedef enum {
     LED_BTN_NONE,

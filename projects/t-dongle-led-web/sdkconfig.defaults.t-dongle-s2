@@ -1,0 +1,10 @@
+# Console on the native USB port (USB CDC), like the EspHub Bootloader's esp32s2-4mb variant.
+CONFIG_ESP_CONSOLE_USB_CDC=y
+# The T-Dongle-S2 has 8 MB of PSRAM: the tunnel keeps its TLS buffers there, and
+# Wi-Fi and lwIP buffers go there too so the 320 KiB of internal RAM is left to
+# the drivers.
+CONFIG_MBEDTLS_EXTERNAL_MEM_ALLOC=y
+CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP=y
+# Larger fonts for the 240x135 screen.
+CONFIG_LV_FONT_MONTSERRAT_14=y
+CONFIG_LV_FONT_MONTSERRAT_28=y

@@ -1,2 +1,4 @@
+# Console on the USB Serial/JTAG port.
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
 # The tunnel keeps its TLS buffers in the T-Dongle-C5's PSRAM.
 CONFIG_MBEDTLS_EXTERNAL_MEM_ALLOC=y

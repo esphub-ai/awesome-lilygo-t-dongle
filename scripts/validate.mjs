@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 export const repoRoot = resolve(fileURLToPath(new URL("..", import.meta.url)));
 export const defaultRepoUrl = "https://github.com/esphub-ai/awesome-lilygo-t-dongle";
-export const supportedBoards = new Set(["lilygo/t-dongle-c5", "lilygo/t-dongle-s3"]);
+export const supportedBoards = new Set(["lilygo/t-dongle-c5", "lilygo/t-dongle-s2", "lilygo/t-dongle-s3"]);
 
 export const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const uuidPattern =

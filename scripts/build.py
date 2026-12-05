@@ -39,6 +39,12 @@ BOARDS = {
         "flash_bus": "quad",
         "psram": "quad"
     },
+    "lilygo/t-dongle-s2": {
+        "soc": "esp32s2",
+        "flash_mb": 4,
+        "flash_bus": "quad",
+        "psram": "quad"
+    },
     "lilygo/t-dongle-s3": {
         "soc": "esp32s3",
         "flash_mb": 16,
@@ -223,6 +229,10 @@ def build_project(
         os.environ,
         IDF_TARGET=board["soc"],
         EH_PROJECT_DIR=str(project_dir.resolve()),
+        # The per-chip Xtensa compiler wrappers (esp32s2, esp32s3) hash the same in
+        # sccache, and sources that preprocess identically for both chips would
+        # otherwise share cache entries and link the other chip's code.
+        SCCACHE_C_CUSTOM_CACHE_BUSTER=board["soc"],
     )
     options = [
         f"-DSDKCONFIG={config}",
