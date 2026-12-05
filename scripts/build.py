@@ -33,6 +33,12 @@ CHIP_IDS = {
 }
 
 BOARDS = {
+    "lilygo/t-dongle-c5": {
+        "soc": "esp32c5",
+        "flash_mb": 16,
+        "flash_bus": "quad",
+        "psram": "quad"
+    },
     "lilygo/t-dongle-s3": {
         "soc": "esp32s3",
         "flash_mb": 16,

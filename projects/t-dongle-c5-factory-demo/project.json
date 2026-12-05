@@ -1,0 +1,27 @@
+{
+  "id": "1b2c4cf2-7d37-4eff-b1d3-e4253dd649be",
+  "name": "T-Dongle C5 Factory Demo",
+  "description": "EspHub port of Xinyuan-LilyGO/T-Dongle-C5 (commit 0fe73679) for LILYGO T-Dongle-C5. A native ESP-IDF rewrite of LILYGO's Arduino factory example with the same LVGL 8.3 screen: the 0.96-inch display shows whether a microSD card is mounted, its size, the connected Wi-Fi network and the signal strength, while the APA102 RGB LED cycles through a rainbow. Press BOOT once to turn the backlight off or on. With a card inserted, the demo writes test.txt to the card root and reads it back every 3 seconds. Wi-Fi uses the networks saved in EspHub instead of the example's hard-coded network.",
+  "boards": [
+    "lilygo/t-dongle-c5"
+  ],
+  "upstream": "https://github.com/Xinyuan-LilyGO/T-Dongle-C5/tree/0fe7367959509af38b45bd1b81471018932df625/examples/Factory",
+  "tags": [
+    "factory",
+    "display",
+    "lvgl"
+  ],
+  "author_id": "lilygo",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/boot.png"
+    },
+    {
+      "file": "images/offline.png"
+    }
+  ]
+}
