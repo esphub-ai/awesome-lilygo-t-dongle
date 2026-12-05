@@ -8,6 +8,10 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "esp_log.h"
+
+static const char *TAG = "factory";
+
 // lib/Button/LilyGo_Button.h
 #define LONGPRESS_MS 1200
 #define DOUBLECLICK_MS 400
@@ -108,33 +112,37 @@ size_t factory_apa102_frame(uint8_t out[FACTORY_APA102_FRAME_BYTES], factory_rgb
 // examples/Factory/Factory.ino writeFile() and readFile().
 static bool write_file(const char *path, const char *message)
 {
-    printf("Writing file: %s\n", path);
+    ESP_LOGI(TAG, "Writing file: %s", path);
     FILE *file = fopen(path, "w");
     if (!file) {
-        printf("Failed to open file for writing\n");
+        ESP_LOGE(TAG, "Failed to open file for writing");
         return false;
     }
     bool ok = fputs(message, file) >= 0;
     ok = (fclose(file) == 0) && ok;
-    printf(ok ? "File written\n" : "Write failed\n");
+    if (ok) {
+        ESP_LOGI(TAG, "File written");
+    } else {
+        ESP_LOGE(TAG, "Write failed");
+    }
     return ok;
 }
 
 static bool read_file(const char *path)
 {
-    printf("Reading file: %s\n", path);
+    ESP_LOGI(TAG, "Reading file: %s", path);
     FILE *file = fopen(path, "r");
     if (!file) {
-        printf("Failed to open file for reading\n");
+        ESP_LOGE(TAG, "Failed to open file for reading");
         return false;
     }
-    printf("Read from file: ");
-    int c;
-    while ((c = fgetc(file)) != EOF) {
-        putchar(c);
-    }
+    // The test message is at most 49 characters, so one log line holds the file.
+    char text[64];
+    size_t len = fread(text, 1, sizeof(text) - 1, file);
+    text[len] = '\0';
     bool ok = !ferror(file);
     fclose(file);
+    ESP_LOGI(TAG, "Read from file: %s", text);
     return ok;
 }
 
