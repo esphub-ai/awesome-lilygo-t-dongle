@@ -13,6 +13,7 @@
 #include "driver/spi_master.h"
 #include "esp_heap_caps.h"
 #include "esp_lcd_panel_io.h"
+#include "esp_log.h"
 #include "esp_timer.h"
 #include "esp_vfs_fat.h"
 #include "esp_wifi.h"
@@ -27,6 +28,8 @@
 #define SD_MOUNT_POINT "/sdcard"
 #define WIFI_GIVE_UP_US (10 * 1000 * 1000) // 20 attempts x 500 ms in setup()
 #define LVGL_TICK_MS 2
+
+static const char *TAG = "factory";
 
 static esp_lcd_panel_io_handle_t s_lcd_io;
 static lv_disp_drv_t s_disp_drv;
@@ -177,7 +180,7 @@ static void lvgl_tick(void *arg)
 static void lvgl_task(void *arg)
 {
     (void)arg;
-    printf("LVGL Task\n");
+    ESP_LOGI(TAG, "LVGL Task");
     while (1) {
         lv_timer_handler();
         vTaskDelay(pdMS_TO_TICKS(5));
@@ -222,7 +225,7 @@ static bool sd_mount(void)
 
     esp_err_t err = esp_vfs_fat_sdspi_mount(SD_MOUNT_POINT, &host, &slot, &mount_config, &s_card);
     if (err != ESP_OK) {
-        printf("Card Mount Failed (0x%x)\n", err);
+        ESP_LOGE(TAG, "Card Mount Failed: %s (0x%x)", esp_err_to_name(err), err);
         return false;
     }
     return true;
@@ -234,7 +237,7 @@ static void sd_test_task(void *arg)
     uint16_t count = 0;
     while (1) {
         vTaskDelay(pdMS_TO_TICKS(3000));
-        printf("SD Test Task started\n");
+        ESP_LOGI(TAG, "SD Test Task started");
         s_card_mb = (uint32_t)(((uint64_t)s_card->csd.capacity * s_card->csd.sector_size) / (1024 * 1024));
         count++;
         factory_sd_test_once(SD_MOUNT_POINT, count);
@@ -242,8 +245,8 @@ static void sd_test_task(void *arg)
         uint64_t total = 0;
         uint64_t free_bytes = 0;
         if (esp_vfs_fat_info(SD_MOUNT_POINT, &total, &free_bytes) == ESP_OK) {
-            printf("\nTotal space: %.2fMB\n", (double)total / (1024 * 1024));
-            printf("Used space: %.2fMB\n", (double)(total - free_bytes) / (1024 * 1024));
+            ESP_LOGI(TAG, "Total space: %.2fMB", (double)total / (1024 * 1024));
+            ESP_LOGI(TAG, "Used space: %.2fMB", (double)(total - free_bytes) / (1024 * 1024));
         }
     }
 }
@@ -274,7 +277,7 @@ static void apa102_show(factory_rgb_t color)
 static void handle_button(factory_btn_event_t event)
 {
     if (event == FACTORY_BTN_CLICK) {
-        printf("boot btn pressed\n");
+        ESP_LOGI(TAG, "boot btn pressed");
         s_lcd_on = !s_lcd_on;
         gpio_set_level(FACTORY_LCD_BL, s_lcd_on ? 0 : 1);
     }
@@ -283,7 +286,7 @@ static void handle_button(factory_btn_event_t event)
 static void led_task(void *arg)
 {
     (void)arg;
-    printf("LED Task\n");
+    ESP_LOGI(TAG, "LED Task");
     while (1) {
         handle_button(factory_button_update(&s_button, gpio_get_level(FACTORY_BOOT_BTN) != 0, millis()));
         apa102_show(factory_led_color(millis()));
@@ -310,7 +313,7 @@ static void read_status(factory_status_t *status)
 
 void tdongle_factory_main(void)
 {
-    printf("Hello ESP32C5!\n");
+    ESP_LOGI(TAG, "Hello ESP32C5!");
 
     factory_button_init(&s_button, 50);
     gpio_config_t inputs = {
@@ -364,5 +367,5 @@ void tdongle_factory_main(void)
     // exists keeps LVGL single-threaded.
     xTaskCreate(lvgl_task, "lvgl_task", 6144, NULL, 2, NULL);
     xTaskCreate(led_task, "led_task", 4096, NULL, 1, NULL);
-    printf("Wi-Fi is managed by EspHub\n");
+    ESP_LOGI(TAG, "Wi-Fi is managed by EspHub");
 }

@@ -21,3 +21,4 @@ Changes from the upstream example:
 - Wi-Fi uses the networks saved in EspHub (`eh_manage_wifi()`) instead of a hard-coded network. The Wi-Fi line follows the connection instead of showing the result of a single 10 s attempt at boot, and long network names end in "..." inside the row.
 - The LVGL task starts after the screen is built, so LVGL is only used from one task.
 - LVGL 8.3.11 replaces the bundled 8.3.1 (same 8.3 API).
+- Serial messages go through ESP-IDF logging (`ESP_LOGI`, and `ESP_LOGE` for failures) instead of `Serial`, so EspHub remote logs show them. The file contents are logged on the "Read from file:" line, and a failed card mount names the error.
