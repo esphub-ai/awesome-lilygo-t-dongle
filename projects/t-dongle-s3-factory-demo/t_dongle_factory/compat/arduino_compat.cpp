@@ -11,6 +11,7 @@
 #include "esp_timer.h"
 #include "esp_vfs_fat.h"
 #include "esp_wifi.h"
+#include "sd_protocol_defs.h"
 
 static const char *TAG = "arduino_compat";
 
