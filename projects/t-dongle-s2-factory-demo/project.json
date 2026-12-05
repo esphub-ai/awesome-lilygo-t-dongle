@@ -1,0 +1,31 @@
+{
+  "id": "868d8160-cd56-4f6e-9460-eaed9d9a4238",
+  "name": "T-Dongle S2 Factory Demo",
+  "description": "EspHub port of Xinyuan-LilyGO/T-Dongle-ESP32S2 (commit 86471ffc) for LILYGO T-Dongle-S2. LILYGO's factory sketch, built with the TFT_eSPI library bundled upstream: the 1.14-inch screen shows the boot logo, then the chip model, revision, PSRAM and flash size, an I2C scan on GPIO43/44, the microSD card type and size, a Wi-Fi scan listing up to 24 nearby networks with signal strength, the connection and NTP time sync, and finally a clock (UTC+8, as upstream) while the red LED blinks once a second. Wi-Fi uses the networks saved in EspHub instead of the sketch's hard-coded network, and the radio stays on after the time sync so EspHub can still reach the device (turning it off as upstream does is a build option). Without a saved network or NTP access the screen keeps printing dots, as the original does.",
+  "boards": [
+    "lilygo/t-dongle-s2"
+  ],
+  "upstream": "https://github.com/Xinyuan-LilyGO/T-Dongle-ESP32S2/tree/86471ffc844bc619515af97d3a61d7e9daf7f327/example/factory",
+  "tags": [
+    "factory",
+    "display",
+    "wifi",
+    "sd-card"
+  ],
+  "author_id": "lilygo",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/chip-info.png"
+    },
+    {
+      "file": "images/wifi-scan.png"
+    },
+    {
+      "file": "images/sd-card.png"
+    }
+  ]
+}
