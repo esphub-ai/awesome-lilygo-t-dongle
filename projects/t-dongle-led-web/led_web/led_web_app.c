@@ -17,6 +17,7 @@
 #include "freertos/semphr.h"
 #include "freertos/task.h"
 #include "led_board.h"
+#include "led_json.h"
 #include "led_logic.h"
 #include "led_ui.h"
 #include "led_web.h"
@@ -176,7 +177,7 @@ static void handle_hub_messages(void)
                 if (ok) {
                     status_json(reply, LED_STATUS_JSON_MAX);
                 } else {
-                    snprintf(reply, LED_STATUS_JSON_MAX, "{\"ok\":false,\"error\":\"%s\"}", err);
+                    led_error_json(reply, LED_STATUS_JSON_MAX, err);
                 }
                 eh_message_send(reply, id);
                 free(reply);
@@ -284,8 +285,8 @@ static esp_err_t handle_post_state(httpd_req_t *req)
     body[received] = '\0';
     char err[64];
     if (!settings_apply_json(body, "web", err, sizeof(err))) {
-        char reply[96];
-        snprintf(reply, sizeof(reply), "{\"ok\":false,\"error\":\"%s\"}", err);
+        char reply[160];
+        led_error_json(reply, sizeof(reply), err);
         return send_json(req, "400 Bad Request", reply);
     }
     return send_status(req);
