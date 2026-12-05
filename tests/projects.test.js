@@ -51,7 +51,7 @@ test("repository passes full manifest and entrypoint validation", async () => {
   const { sdk, projects } = await validateRepo();
   assert.match(sdk.tag, /^v\d+\.\d+\.\d+/);
   const expectedSlugs = [
-    "lvgl-music-demo",
+    "t-dongle-s3-factory-demo",
   ];
   assert.deepEqual(
     projects.map((p) => p.slug),

@@ -1,3 +1,0 @@
-# Upstream setup.py adds lvgl/lvgl ^8.3.11; pinned to that release.
-dependencies:
-  lvgl/lvgl: "==8.3.11"

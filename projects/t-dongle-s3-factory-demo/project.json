@@ -1,0 +1,15 @@
+{
+  "id": "00000000-0000-4000-8000-000000000000",
+  "name": "T-Dongle S3 Factory Demo",
+  "description": "placeholder",
+  "boards": [
+    "lilygo/t-dongle-s3"
+  ],
+  "upstream": "https://github.com/Xinyuan-LilyGO/T-Dongle-S3/tree/fda1b85f75851e6dea66a5eb35f8d8e1bafcebea/examples/factory_screen",
+  "tags": [
+    "factory",
+    "display",
+    "lvgl"
+  ],
+  "author_id": "lilygo"
+}
