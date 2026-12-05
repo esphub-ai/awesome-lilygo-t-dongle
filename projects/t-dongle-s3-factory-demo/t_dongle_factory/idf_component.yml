@@ -1,0 +1,3 @@
+# The LVGL release bundled with upstream at the pinned commit (lib/lvgl, 9.4.0).
+dependencies:
+  lvgl/lvgl: "==9.4.0"

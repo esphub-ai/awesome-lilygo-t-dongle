@@ -1,0 +1,27 @@
+diff --git a/examples/factory_screen/factory_screen.ino b/examples/factory_screen/factory_screen.ino
+--- a/examples/factory_screen/factory_screen.ino
++++ b/examples/factory_screen/factory_screen.ino
+@@ -352,12 +352,12 @@ void setup()
+ 
+     // Adjust brightness
+     for (int i = 255; i > 0; --i) {
+-        ledcWrite(LEDC_BACKLIGHT_CHANNEL, i);
++        ledcWrite(PIN_NUM_BCKL, i);
+         delay(20);
+     }
+ 
+     // Set backlight to maximum brightness
+-    ledcWrite(LEDC_BACKLIGHT_CHANNEL, 0);
++    ledcWrite(PIN_NUM_BCKL, 0);
+ 
+     // Auto switch to the 2nd tile after 3 seconds
+     lv_timer_create([](lv_timer_t * timer) {
+@@ -365,7 +365,7 @@ void setup()
+         lv_timer_del(timer);
+     }, 3000, NULL);
+ 
+-    WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
++    // EspHub manages Wi-Fi with eh_manage_wifi() before setup() runs.
+ 
+ #ifdef ARDUINO_DONGLES3_PLUS
+     // ======================= Initialize IR =======================

@@ -1,0 +1,27 @@
+{
+  "id": "936eeb52-9ed6-4690-ba7f-4e1ceff8c269",
+  "name": "T-Dongle S3 Factory Demo",
+  "description": "EspHub port of Xinyuan-LilyGO/T-Dongle-S3 (commit fda1b85f) for LILYGO T-Dongle-S3. LILYGO's factory firmware for the T-Dongle-S3: it opens on the certification screen, then switches to an info screen showing the microSD card capacity and the Wi-Fi signal strength, while the APA102 RGB LED cycles through a rainbow. Press BOOT to switch between the two screens. Wi-Fi uses the networks saved in EspHub, and the signal reads 0 dBm while offline. The T-Dongle-S3-Plus infrared and microphone features are not included.",
+  "boards": [
+    "lilygo/t-dongle-s3"
+  ],
+  "upstream": "https://github.com/Xinyuan-LilyGO/T-Dongle-S3/tree/fda1b85f75851e6dea66a5eb35f8d8e1bafcebea/examples/factory_screen",
+  "tags": [
+    "factory",
+    "display",
+    "lvgl"
+  ],
+  "author_id": "lilygo",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/boot.png"
+    },
+    {
+      "file": "images/offline.png"
+    }
+  ]
+}

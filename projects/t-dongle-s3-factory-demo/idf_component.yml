@@ -1,0 +1,3 @@
+dependencies:
+  t_dongle_factory:
+    path: "${EH_PROJECT_DIR}/t_dongle_factory"

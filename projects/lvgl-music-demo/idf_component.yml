@@ -1,3 +1,0 @@
-dependencies:
-  lilygo_display:
-    path: "${EH_PROJECT_DIR}/lilygo_display"
