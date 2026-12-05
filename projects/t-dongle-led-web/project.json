@@ -1,0 +1,30 @@
+{
+  "id": "92632032-c879-4dd9-a299-27ef8fd53b72",
+  "name": "T-Dongle LED Web",
+  "description": "Control the APA102 RGB LED of a LILYGO T-Dongle-S3 or T-Dongle-C5 from the BOOT button, a web page or EspHub. Click BOOT for the next effect (Rainbow, Breathe, Solid, Blink, Candle, Off) and hold it for the next color. The 0.96\" screen shows the effect, a live color swatch, the brightness and the web address. The web page sets the effect, color and brightness on the LAN at http://<device-ip>/ or from anywhere at https://<device-slug>.esphub.sh through the EspHub tunnel, signed in with the EspHub account that owns the dongle. EspHub messages (devices_send) and the led console command do the same. Settings survive a restart. Wi-Fi uses the networks saved in EspHub.",
+  "boards": [
+    "lilygo/t-dongle-c5",
+    "lilygo/t-dongle-s3"
+  ],
+  "tags": [
+    "display",
+    "lvgl",
+    "interactive"
+  ],
+  "author_id": "esphub",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/web.png"
+    },
+    {
+      "file": "images/solid.png"
+    },
+    {
+      "file": "images/candle.png"
+    }
+  ]
+}
