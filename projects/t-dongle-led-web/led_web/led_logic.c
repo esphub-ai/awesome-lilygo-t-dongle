@@ -176,6 +176,25 @@ uint8_t led_apa102_level(uint8_t brightness)
     return (uint8_t)(level ? level : 1);
 }
 
+uint8_t led_mono_duty(led_rgb_t color, uint8_t level)
+{
+    if (level > 31) level = 31;
+    unsigned peak = color.r > color.g ? color.r : color.g;
+    if (color.b > peak) peak = color.b;
+    return (uint8_t)((peak * level + 15) / 31);
+}
+
+led_rgb_t led_virtual_color(led_rgb_t color, uint8_t brightness)
+{
+    if (brightness > 100) brightness = 100;
+    double scale = sqrt(brightness / 100.0);
+    return (led_rgb_t){
+        (uint8_t)(color.r * scale + 0.5),
+        (uint8_t)(color.g * scale + 0.5),
+        (uint8_t)(color.b * scale + 0.5),
+    };
+}
+
 size_t led_apa102_frame(uint8_t out[LED_APA102_FRAME_BYTES], led_rgb_t color, uint8_t level)
 {
     memset(out, 0, 4); // Start frame

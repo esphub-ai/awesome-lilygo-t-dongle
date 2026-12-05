@@ -1,6 +1,5 @@
 # Target, flash size and PSRAM come from EspHub; sdkconfig.defaults.<board> adds the
-# per-board mbedTLS allocator.
-CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+# per-board console and mbedTLS allocator.
 # 1 kHz ticks for the 5 ms LVGL and 10 ms LED loops.
 CONFIG_FREERTOS_HZ=1000
 

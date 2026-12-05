@@ -1,2 +1,4 @@
+# Console on the USB Serial/JTAG port.
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
 # The T-Dongle-S3 has no PSRAM: the tunnel uses a private mbedTLS pool in internal RAM.
 CONFIG_MBEDTLS_CUSTOM_MEM_ALLOC=y

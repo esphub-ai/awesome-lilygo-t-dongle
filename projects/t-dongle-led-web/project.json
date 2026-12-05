@@ -1,9 +1,10 @@
 {
   "id": "92632032-c879-4dd9-a299-27ef8fd53b72",
   "name": "T-Dongle LED Web",
-  "description": "Control the APA102 RGB LED of a LILYGO T-Dongle-S3 or T-Dongle-C5 from the BOOT button, a web page or EspHub. Click BOOT for the next effect (Rainbow, Breathe, Solid, Blink, Candle, Off) and hold it for the next color. The 0.96\" screen shows the effect, a live color swatch, the brightness and the web address. The web page sets the effect, color and brightness on the LAN at http://<device-ip>/ or from anywhere at https://<device-slug>.esphub.sh through the EspHub tunnel, signed in with the EspHub account that owns the dongle. EspHub messages (devices_send) and the led console command do the same. Settings survive a restart. Wi-Fi uses the networks saved in EspHub.",
+  "description": "Control the light of a LILYGO T-Dongle-S3, T-Dongle-C5 or T-Dongle-S2 from the BOOT button, a web page or EspHub. Click BOOT for the next effect (Rainbow, Breathe, Solid, Blink, Candle, Off) and hold it for the next color. On the T-Dongle-S3 and T-Dongle-C5 this drives the APA102 RGB LED, and the 0.96\" screen shows the effect, a live color swatch, the brightness and the web address. The T-Dongle-S2 has no RGB LED: its 1.14\" screen becomes the light, a large color disc dimmed by the brightness setting next to the effect, brightness and web address, and the red LED on GPIO39 follows the light's level. The web page sets the effect, color and brightness on the LAN at http://<device-ip>/ or from anywhere at https://<device-slug>.esphub.sh through the EspHub tunnel, signed in with the EspHub account that owns the dongle. EspHub messages (devices_send) and the led console command do the same. Settings survive a restart. Wi-Fi uses the networks saved in EspHub.",
   "boards": [
     "lilygo/t-dongle-c5",
+    "lilygo/t-dongle-s2",
     "lilygo/t-dongle-s3"
   ],
   "tags": [
@@ -24,7 +25,7 @@
       "file": "images/solid.png"
     },
     {
-      "file": "images/candle.png"
+      "file": "images/t-dongle-s2.png"
     }
   ]
 }

@@ -39,6 +39,12 @@ BOARDS = {
         "flash_bus": "quad",
         "psram": "quad"
     },
+    "lilygo/t-dongle-s2": {
+        "soc": "esp32s2",
+        "flash_mb": 4,
+        "flash_bus": "quad",
+        "psram": "quad"
+    },
     "lilygo/t-dongle-s3": {
         "soc": "esp32s3",
         "flash_mb": 16,
