@@ -521,6 +521,7 @@ void SPIClass::setFrequency(uint32_t freq)
     config.clock_speed_hz = (int)freq;
     config.mode = 0;
     config.spics_io_num = -1; // the sketch's libraries drive chip select themselves
+    config.flags = SPI_DEVICE_HALFDUPLEX; // write-only, like esp_lcd's SPI panel IO
     config.queue_size = 1;
     spi_device_handle_t device;
     ESP_ERROR_CHECK(spi_bus_add_device(spi_host(bus_), &config, &device));
