@@ -1,0 +1,2 @@
+# The T-Dongle-S3 has no PSRAM: the tunnel uses a private mbedTLS pool in internal RAM.
+CONFIG_MBEDTLS_CUSTOM_MEM_ALLOC=y
